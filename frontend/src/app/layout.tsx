@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
 import "./globals.css";
+import Navbar from "@/components/main/navbar";
+import Footer from "@/components/main/footer";
 
 const poppins = Poppins({
     variable: "--font-poppins",
@@ -9,7 +11,7 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-    title: "OmniSearch AI Platform",
+    title: "OmniSearch - Cinematic Platform",
 };
 
 export default function RootLayout({
@@ -19,7 +21,11 @@ export default function RootLayout({
 }>) {
     return (
         <html lang="en" className={poppins.className}>
-            <body className="min-h-full flex flex-col">{children}</body>
+            <body className="min-h-full flex flex-col">
+                <Navbar />
+                {children}
+                <Footer />
+            </body>
         </html>
     );
 }
