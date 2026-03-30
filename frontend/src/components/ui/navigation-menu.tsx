@@ -38,7 +38,7 @@ function NavigationMenuItem({ className, ...props }: React.ComponentPropsWithRef
 }
 
 const navigationMenuTriggerStyle = cva(
-    "group/navigation-menu-trigger bg-background inline-flex w-max items-center justify-center px-3 py-2 text-lg text-foreground transition-all outline-none hover:bg-muted focus:bg-muted disabled:pointer-events-none disabled:opacity-50 data-popup-open:bg-muted/50 data-popup-open:hover:bg-muted data-open:bg-muted/50 data-open:hover:bg-muted data-open:focus:bg-muted",
+    "group/navigation-menu-trigger inline-flex w-max items-center justify-center px-3 py-2 text-lg text-foreground transition-all outline-none hover:bg-muted focus:bg-muted disabled:pointer-events-none disabled:opacity-50 data-popup-open:bg-muted/50 data-popup-open:hover:bg-muted data-open:bg-muted/50 data-open:hover:bg-muted data-open:focus:bg-muted",
 );
 
 function NavigationMenuTrigger({ className, children, ...props }: NavigationMenuPrimitive.Trigger.Props) {
@@ -108,7 +108,7 @@ function NavigationMenuLink({ className, ...props }: NavigationMenuPrimitive.Lin
         <NavigationMenuPrimitive.Link
             data-slot="navigation-menu-link"
             className={cn(
-                "bg-background flex items-center px-3 py-2 text-lg text-foreground transition-all outline-none hover:bg-muted focus:bg-muted disabled:pointer-events-none disabled:opacity-50",
+                "flex items-center px-3 py-2 text-lg text-foreground transition-all outline-none hover:bg-muted focus:bg-muted disabled:pointer-events-none disabled:opacity-50",
                 className,
             )}
             {...props}

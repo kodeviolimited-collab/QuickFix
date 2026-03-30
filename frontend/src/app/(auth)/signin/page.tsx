@@ -3,6 +3,7 @@
 import { useAppForm } from "@/components/form/form-context";
 import { Checkbox } from "@/components/ui/checkbox";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { z } from "zod";
 
 const signinSchema = z.object({
@@ -12,11 +13,14 @@ const signinSchema = z.object({
 });
 
 export default function Signin() {
+    const router = useRouter();
+
     const form = useAppForm({
         defaultValues: { email: "", password: "", remember: false },
         validators: { onChange: signinSchema },
         onSubmit: async ({ value }) => {
             console.log("Signin:", value);
+            router.push("/");
         },
     });
 
@@ -55,7 +59,7 @@ export default function Signin() {
                         )}
                     </form.AppField>
 
-                    <Link href="/forgot-password" className="text-sm text-primary hover:underline">
+                    <Link href="/forgot-password" className="text-primary font-medium hover:underline">
                         Forgot password?
                     </Link>
                 </div>

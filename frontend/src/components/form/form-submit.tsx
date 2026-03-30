@@ -7,7 +7,7 @@ export function FormSubmit({ label }: { label: string }) {
     return (
         <form.Subscribe selector={(state) => [state.canSubmit, state.isSubmitting]}>
             {([canSubmit, isSubmitting]) => (
-                <Button type="submit" disabled={!canSubmit}>
+                <Button type="submit" className="rounded-md" disabled={!canSubmit}>
                     {label}
                 </Button>
             )}

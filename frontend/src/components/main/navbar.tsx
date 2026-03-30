@@ -1,4 +1,6 @@
-import { Button } from "@/components/ui/button";
+"use client";
+
+import { Button, buttonVariants } from "@/components/ui/button";
 import {
     NavigationMenu,
     NavigationMenuContent,
@@ -7,13 +9,17 @@ import {
     NavigationMenuList,
     NavigationMenuTrigger,
 } from "@/components/ui/navigation-menu";
+import { Login01Icon } from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
 import Image from "next/image";
 import Link from "next/link";
 
 export default function Navbar() {
     return (
-        <nav className="dark bg-black h-20 flex justify-between items-center px-12">
-            <Image src="/logo.png" alt="Logo" width={200} height={40} />
+        <nav className="absolute z-50 dark flex w-full h-20 justify-between items-center px-12">
+            <Link href="/">
+                <Image src="/logo.png" alt="Logo" width={200} height={40} />
+            </Link>
             <NavigationMenu>
                 <NavigationMenuList>
                     <NavigationMenuItem>
@@ -52,7 +58,12 @@ export default function Navbar() {
                     </NavigationMenuItem>
                 </NavigationMenuList>
             </NavigationMenu>
-            <Button>Advance Search</Button>
+            <div className="flex items-center gap-4">
+                <Button>Advance Search</Button>
+                <Link href="/signin" className={buttonVariants({ size: "icon" })}>
+                    <HugeiconsIcon icon={Login01Icon} />
+                </Link>
+            </div>
         </nav>
     );
 }

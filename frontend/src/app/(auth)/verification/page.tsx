@@ -3,6 +3,7 @@
 import { useAppForm } from "@/components/form/form-context";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp";
+import { useRouter } from "next/navigation";
 import { z } from "zod";
 
 const verifySchema = z.object({
@@ -10,11 +11,14 @@ const verifySchema = z.object({
 });
 
 export default function Verify() {
+    const router = useRouter();
+
     const form = useAppForm({
         defaultValues: { code: "" },
         validators: { onChange: verifySchema },
         onSubmit: async ({ value }) => {
             console.log("Verify code:", value);
+            router.push("/reset-password");
         },
     });
 

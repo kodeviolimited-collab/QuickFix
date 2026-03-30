@@ -1,24 +1,28 @@
 "use client";
 
 import { useAppForm } from "@/components/form/form-context";
+import { useRouter } from "next/navigation";
 import { z } from "zod";
 
 const resetSchema = z
     .object({
-        password: z.string().min(6, "Password must be at least 6 characters").max(32),
+        password: z.string().min(6, "Password must be at least 6 characters").max(32, "Password must be at most 32 characters"),
         confirmPassword: z.string().min(1, "Please confirm your password"),
     })
-    .refine((d) => d.password === d.confirmPassword, {
+    .refine((data) => data.password === data.confirmPassword, {
         message: "Passwords don't match",
         path: ["confirmPassword"],
     });
 
 export default function ResetPassword() {
+    const router = useRouter();
+
     const form = useAppForm({
         defaultValues: { password: "", confirmPassword: "" },
         validators: { onChange: resetSchema },
         onSubmit: async ({ value }) => {
             console.log("Reset password:", value);
+            router.push("/signin");
         },
     });
 

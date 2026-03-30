@@ -1,18 +1,22 @@
 "use client";
 
 import { useAppForm } from "@/components/form/form-context";
+import { useRouter } from "next/navigation";
 import { z } from "zod";
 
 const forgotSchema = z.object({
-    email: z.string().email("Enter a valid email"),
+    email: z.email("Enter your email address"),
 });
 
 export default function ForgotPassword() {
+    const router = useRouter();
+
     const form = useAppForm({
         defaultValues: { email: "" },
         validators: { onChange: forgotSchema },
         onSubmit: async ({ value }) => {
             console.log("Forgot password:", value);
+            router.push("/verification");
         },
     });
 

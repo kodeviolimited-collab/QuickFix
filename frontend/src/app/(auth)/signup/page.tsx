@@ -3,6 +3,7 @@
 import { useAppForm } from "@/components/form/form-context";
 import { Checkbox } from "@/components/ui/checkbox";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { z } from "zod";
 
 const signupSchema = z
@@ -21,6 +22,8 @@ const signupSchema = z
     });
 
 export default function Signup() {
+    const router = useRouter();
+
     const form = useAppForm({
         defaultValues: {
             name: "",
@@ -34,6 +37,7 @@ export default function Signup() {
         },
         onSubmit: async ({ value }) => {
             console.log("Signup form values:", value);
+            router.push("/");
         },
     });
 
