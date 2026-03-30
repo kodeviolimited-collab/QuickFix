@@ -15,54 +15,32 @@ export default function Footer() {
                 {/* Platform */}
                 <div className="flex flex-col">
                     <h3 className="p-3 text-xl font-medium">Platform</h3>
-                    <div className="flex flex-col">
-                        <Link href="#" className="px-3 py-2">
-                            Catalog
-                        </Link>
-                        <Link href="#" className="px-3 py-2">
-                            Custom Backings
-                        </Link>
-                        <Link href="#" className="px-3 py-2">
-                            Photography
-                        </Link>
-                        <Link href="#" className="px-3 py-2">
-                            Production Design
-                        </Link>
+                    <div className="flex flex-col gap-4 px-3 py-2">
+                        <Link href="#">Catalog</Link>
+                        <Link href="#">Custom Backings</Link>
+                        <Link href="#">Photography</Link>
+                        <Link href="#">Production Design</Link>
                     </div>
                 </div>
 
                 {/* Company */}
                 <div className="flex flex-col">
                     <h3 className="p-3 text-xl font-medium">Company</h3>
-                    <div className="flex flex-col">
-                        <Link href="#" className="px-3 py-2">
-                            About
-                        </Link>
-                        <Link href="#" className="px-3 py-2">
-                            Process
-                        </Link>
-                        <Link href="#" className="px-3 py-2">
-                            Legacy
-                        </Link>
-                        <Link href="#" className="px-3 py-2">
-                            Contact
-                        </Link>
+                    <div className="flex flex-col gap-4 px-3 py-2">
+                        <Link href="#">About</Link>
+                        <Link href="#">Process</Link>
+                        <Link href="#">Legacy</Link>
+                        <Link href="#">Contact</Link>
                     </div>
                 </div>
 
                 {/* Support */}
                 <div className="flex flex-col">
                     <h3 className="p-3 text-xl font-medium">Support</h3>
-                    <div className="flex flex-col">
-                        <Link href="#" className="px-3 py-2">
-                            Shipping
-                        </Link>
-                        <Link href="#" className="px-3 py-2">
-                            Privacy Policy
-                        </Link>
-                        <Link href="#" className="px-3 py-2">
-                            FAQ
-                        </Link>
+                    <div className="flex flex-col gap-4 px-3 py-2">
+                        <Link href="#">Shipping</Link>
+                        <Link href="#">Privacy Policy</Link>
+                        <Link href="#">FAQ</Link>
                     </div>
                 </div>
             </div>
@@ -70,16 +48,10 @@ export default function Footer() {
             {/* Bottom */}
             <div className="inline-flex items-center justify-between">
                 <p>© 2026 OmniSearch. All rights reserved.</p>
-                <div className="flex items-center gap-2">
-                    <Link href="#" className="px-3 py-2">
-                        Terms
-                    </Link>
-                    <Link href="#" className="px-3 py-2">
-                        Privacy
-                    </Link>
-                    <Link href="#" className="px-3 py-2">
-                        Cookies
-                    </Link>
+                <div className="flex items-center gap-6">
+                    <Link href="#">Terms</Link>
+                    <Link href="#">Privacy</Link>
+                    <Link href="#">Cookies</Link>
                 </div>
             </div>
         </footer>
