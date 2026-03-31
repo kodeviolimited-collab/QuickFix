@@ -1,8 +1,8 @@
+import Footer from "@/components/main/footer";
+import Navbar from "@/components/main/navbar";
 import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
 import "./globals.css";
-import Navbar from "@/components/main/navbar";
-import Footer from "@/components/main/footer";
 
 const poppins = Poppins({
     variable: "--font-poppins",
@@ -11,7 +11,7 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-    title: "OmniSearch - Cinematic Platform",
+    title: "QuickFix - Your On-Demand Home Services Solution",
 };
 
 export default function RootLayout({

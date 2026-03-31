@@ -27,7 +27,7 @@ export default function ResetPassword() {
     });
 
     return (
-        <div className="my-20 mx-auto flex w-full max-w-150 flex-col gap-6 rounded-lg border px-6 py-12">
+        <div className="my-16 mx-auto flex w-full max-w-150 flex-col gap-6 rounded-lg border p-6">
             <div>
                 <h2 className="text-center text-2xl font-bold">Reset Password</h2>
                 <p className="mt-2 text-center text-muted-foreground">Create a new password for your account.</p>

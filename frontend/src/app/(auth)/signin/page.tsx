@@ -1,6 +1,8 @@
 "use client";
 
 import { useAppForm } from "@/components/form/form-context";
+import { Apple, Facebook, Google } from "@/components/icons";
+import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -25,7 +27,7 @@ export default function Signin() {
     });
 
     return (
-        <div className="my-20 mx-auto flex w-full max-w-150 flex-col gap-6 rounded-lg border px-6 py-12">
+        <div className="my-16 mx-auto flex w-full max-w-150 flex-col gap-6 rounded-lg border p-6">
             <h2 className="text-center text-2xl font-bold">Sign In</h2>
 
             <form
@@ -75,6 +77,24 @@ export default function Signin() {
                     Sign up
                 </Link>
             </p>
+
+            <div className="flex items-center">
+                <div className="grow border-t"></div>
+                <span className="shrink mx-4 text-muted-foreground">OR</span>
+                <div className="grow border-t"></div>
+            </div>
+
+            <div className="grid gap-4">
+                <Button variant="outline">
+                    <Facebook /> Sign in with Facebook
+                </Button>
+                <Button variant="outline">
+                    <Google /> Sign in with Google
+                </Button>
+                <Button variant="outline">
+                    <Apple /> Sign in with Apple
+                </Button>
+            </div>
         </div>
     );
 }
