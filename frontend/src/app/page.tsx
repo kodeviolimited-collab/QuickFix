@@ -15,16 +15,16 @@ import {
 } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import Image from "next/image";
+import ServiceCard from "../components/main/service-card";
 
 const services = [
-    { title: "Cleaning", image: "/services/cleaning.jpg" },
-    { title: "Home Services", image: "/services/home-services.jpg" },
-    { title: "Installation", image: "/services/installation.jpg" },
-    { title: "Repairs", image: "/services/repairs.jpg" },
-    { title: "Touch-Ups", image: "/services/touch-ups.jpg" },
-    { title: "Landscaping", image: "/services/landscaping.jpg" },
-    { title: "Lifting", image: "/services/lifting.jpg" },
-    { title: "Oven Repair", image: "/services/oven-repair.jpg" },
+    { title: "Cleaning", image: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=800&q=80" },
+    { title: "Home Services", image: "https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=800&q=80" },
+    { title: "Installation", image: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80" },
+    { title: "Repairs", image: "https://images.unsplash.com/photo-1581578017424-7f141a1f3f8b?auto=format&fit=crop&w=800&q=80" },
+
+    { title: "Touch-Ups", image: "https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&w=800&q=80" },
+    { title: "Landscaping", image: "https://images.unsplash.com/photo-1598902108854-10e335adac99?auto=format&fit=crop&w=800&q=80" },
 ];
 
 const steps = [
@@ -160,13 +160,8 @@ export default function Home() {
                 <SectionHeading title="Our Services" />
 
                 <div className="mt-8 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-                    {services.map((service) => (
-                        <div key={service.title} className="overflow-hidden rounded-lg border bg-accent hover:shadow-md transition">
-                            <div className="relative h-40 w-full">
-                                <Image src="/hero.png" alt={service.title} fill className="object-cover" />
-                            </div>
-                            <div className="py-3 text-center text-sm md:text-base font-medium">{service.title}</div>
-                        </div>
+                    {services.map((service, index) => (
+                        <ServiceCard key={index} service={service} />
                     ))}
                 </div>
 
@@ -182,7 +177,7 @@ export default function Home() {
                 <div className="container mx-auto px-6 py-16">
                     <SectionHeading eyebrow="How It Works" title="Your Trusted Service Journey" />
 
-                    <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 relative">
+                    <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5 lg:gap-0 relative">
                         {steps.map((step, index) => (
                             <div key={step.title} className="relative text-center">
                                 <div className="mx-auto h-16 w-16 rounded-full border border-primary/10 bg-white flex items-center justify-center shadow-sm">
@@ -193,7 +188,7 @@ export default function Home() {
                                     <div className="hidden lg:block absolute top-8 left-[60%] w-[80%] border-t-2 border-dotted border-primary" />
                                 )}
 
-                                <h3 className="mt-4 text-lg font-semibold">{step.title}</h3>
+                                <h3 className="mt-3 text-lg font-semibold">{step.title}</h3>
                                 <p className="mt-1 text-sm text-muted-foreground max-w-40 mx-auto">{step.description}</p>
                             </div>
                         ))}
@@ -202,7 +197,6 @@ export default function Home() {
             </section>
 
             {/* Why trust us */}
-
             <section className="container mx-auto px-6 py-16">
                 <div className="grid lg:grid-cols-2 gap-6 items-start">
                     <div className="space-y-4">
@@ -240,7 +234,7 @@ export default function Home() {
                 <div className="container mx-auto px-6 py-16">
                     <SectionHeading eyebrow="Real Feedback" title="What Our Customers Say" />
 
-                    <div className="mt-8 grid md:grid-cols-2 gap-6">
+                    <div className="mt-8 grid md:grid-cols-2 gap-4">
                         {testimonials.map((testimonial) => (
                             <div key={testimonial.name} className="rounded-lg border bg-white p-4">
                                 <div className="flex items-start justify-between gap-4">
