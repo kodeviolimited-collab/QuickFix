@@ -38,7 +38,7 @@ const services = [
 
 export default function Navbar() {
     return (
-        <nav className="dark bg-primary">
+        <nav className="dark bg-secondary">
             <div className="container mx-auto flex h-20 justify-between items-center px-6">
                 <Link href="/">
                     <Image src="/logo.png" alt="Logo" width={166} height={42} />
@@ -53,7 +53,7 @@ export default function Navbar() {
                             <NavigationMenuContent className="divide-y">
                                 <NavigationMenuLink render={<Link href="/services">All Services</Link>} />
                                 {services.map((service) => (
-                                    <NavigationMenuLink key={service} render={<Link href="#">{service}</Link>} />
+                                    <NavigationMenuLink key={service} render={<Link href="/service">{service}</Link>} />
                                 ))}
                             </NavigationMenuContent>
                         </NavigationMenuItem>

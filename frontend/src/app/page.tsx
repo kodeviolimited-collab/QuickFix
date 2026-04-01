@@ -16,6 +16,8 @@ import {
 import { HugeiconsIcon } from "@hugeicons/react";
 import Image from "next/image";
 import ServiceCard from "../components/main/service-card";
+import { ButtonGroup } from "../components/ui/button-group";
+import { Input } from "../components/ui/input";
 
 const services = [
     { title: "Cleaning", image: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=800&q=80" },
@@ -140,18 +142,16 @@ export default function Home() {
                 <div className="absolute inset-0 bg-[linear-gradient(359.43deg,rgba(35,144,224,0.2)_0.47%,rgba(8,67,153,0.2)_99.49%)]" />
 
                 <div className="flex flex-col gap-10 z-10 w-full container mx-auto px-6">
-                    <h1 className="text-5xl text-white text-center font-bold max-w-4xl mx-auto">
-                        Reliable Home Services, Delivered Professionally
-                    </h1>
+                    <h1 className="text-5xl text-white text-center font-bold">Reliable Home Services, Delivered Professionally</h1>
 
-                    <div className="bg-white rounded-md w-full max-w-4xl mx-auto flex flex-col md:flex-row overflow-hidden shadow-lg">
-                        <input placeholder="Search your services" className="flex-1 px-4 py-3 outline-none text-sm" />
-                        <button className="border-t md:border-t-0 md:border-l border-gray-200 px-4 py-3 text-sm flex items-center justify-center gap-2 text-gray-600">
+                    <ButtonGroup className="w-full bg-white rounded-md max-w-4xl mx-auto">
+                        <Input placeholder="Search your services" />
+                        <Button variant="outline">
                             <HugeiconsIcon icon={Location01Icon} size={18} />
                             Location
-                        </button>
-                        <Button className="rounded-none px-6">Search</Button>
-                    </div>
+                        </Button>
+                        <Button>Search</Button>
+                    </ButtonGroup>
                 </div>
             </section>
 

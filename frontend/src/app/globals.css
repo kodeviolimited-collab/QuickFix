@@ -5,6 +5,13 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+    --breakpoint-*: initial;
+
+    --breakpoint-xs: 448px;
+    --breakpoint-sm: 640px;
+    --breakpoint-md: 768px;
+    --breakpoint-lg: 1024px;
+    --breakpoint-xl: 1280px;
     --color-background: var(--background);
     --color-foreground: var(--foreground);
     --color-sidebar-ring: var(--sidebar-ring);
@@ -52,10 +59,10 @@
     --card-foreground: oklch(0.145 0 0);
     --popover: oklch(1 0 0);
     --popover-foreground: oklch(0.145 0 0);
-    --primary: rgb(6, 23, 79);
-    --primary-foreground: oklch(0.985 0 0);
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.205 0 0);
+    --primary: rgb(8, 67, 153);
+    --primary-foreground: rgb(255, 255, 255);
+    --secondary: rgb(6, 23, 79);
+    --secondary-foreground: rgb(255, 255, 255);
     --muted: oklch(0.97 0 0);
     --muted-foreground: oklch(0.556 0 0);
     --accent: rgb(243, 248, 255);
@@ -87,10 +94,10 @@
     --card-foreground: oklch(0.985 0 0);
     --popover: oklch(0.205 0 0);
     --popover-foreground: oklch(0.985 0 0);
-    --primary: rgb(6, 23, 79);
-    --primary-foreground: oklch(0.205 0 0);
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
+    --primary: rgb(8, 67, 153);
+    --primary-foreground: rgb(255, 255, 255);
+    --secondary: rgb(6, 23, 79);
+    --secondary-foreground: rgb(255, 255, 255);
     --muted: oklch(0.269 0 0);
     --muted-foreground: rgb(210, 210, 210);
     --accent: oklch(0.269 0 0);
