@@ -278,7 +278,7 @@ export default function ServiceDetailPage() {
                         <p className="text-3xl font-bold text-primary">{provider.price}</p>
                     </div>
 
-                    <form className="space-y-4 text-sm">
+                    <form className="space-y-4">
                         <form.AppField name="zip">
                             {(field) => <field.FormInput type="text" label="Zip Code" placeholder="Enter your zip code" />}
                         </form.AppField>
