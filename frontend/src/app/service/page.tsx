@@ -1,6 +1,7 @@
-// app/services/page.tsx
+import SectionHeading from "@/components/main/section-heading";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { ButtonGroup } from "@/components/ui/button-group";
+import { Input } from "@/components/ui/input";
 import {
     ArrowLeft01Icon,
     ArrowRight01Icon,
@@ -15,8 +16,6 @@ import {
 import { HugeiconsIcon } from "@hugeicons/react";
 import Image from "next/image";
 import Link from "next/link";
-import { ButtonGroup } from "../../components/ui/button-group";
-import { Input } from "../../components/ui/input";
 
 const featuredCleaners = [
     {
@@ -128,17 +127,6 @@ const whyChooseUs = [
         icon: Shield01Icon,
     },
 ];
-
-// --- Components ---
-
-function SectionHeading({ className, eyebrow, title }: { className?: string; eyebrow?: string; title: string }) {
-    return (
-        <div className={cn("text-center space-y-2", className)}>
-            {eyebrow && <p className="text-sm font-semibold text-primary">{eyebrow}</p>}
-            <h2 className="text-3xl font-bold">{title}</h2>
-        </div>
-    );
-}
 
 function StarRating({ rating, size = 14 }: { rating: number; size?: number }) {
     return (

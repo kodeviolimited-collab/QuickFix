@@ -1,10 +1,12 @@
+"use client";
+
+import { useAppForm } from "@/components/form/form-context";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import {
     Award01Icon,
     Briefcase01Icon,
     Calendar01Icon,
-    CheckmarkCircle02Icon,
     Clock01Icon,
     Location01Icon,
     Shield01Icon,
@@ -15,6 +17,10 @@ import {
 import { HugeiconsIcon } from "@hugeicons/react";
 import Image from "next/image";
 import Link from "next/link";
+import { useState } from "react";
+import BookingRequest from "../../components/booking/booking-request";
+import BookingSummary from "../../components/booking/booking-summary";
+import RequestConfirm from "../../components/booking/request-confirm";
 
 const provider = {
     name: "All House Cleaners",
@@ -134,7 +140,72 @@ function StarRating({ rating, size = 14 }: { rating: number; size?: number }) {
     );
 }
 
+interface BookingFormData {
+    service: string;
+    bedrooms: string;
+    bathrooms: string;
+    cleaningType: string;
+    extras: string[];
+    pets: string;
+    frequency: string;
+    startTime: string;
+    flexibleSchedule: boolean;
+    date: string;
+    time: string;
+    address: string;
+    message: string;
+}
+
+type ModalStep = "form" | "summary" | "confirmed";
+
+const initialBookingData: BookingFormData = {
+    service: "",
+    bedrooms: "",
+    bathrooms: "",
+    cleaningType: "",
+    extras: [],
+    pets: "",
+    frequency: "",
+    startTime: "",
+    flexibleSchedule: false,
+    date: "20 Jan 2026",
+    time: "7:30 pm",
+    address: "",
+    message: "",
+};
+
 export default function ServiceDetailPage() {
+    const form = useAppForm({
+        defaultValues: { zip: "", frequency: "", type: "" },
+        onSubmit: async ({ value }) => {
+            console.log("Booking:", value);
+        },
+    });
+
+    /* ── Modal state ── */
+    const [modalOpen, setModalOpen] = useState(false);
+    const [step, setStep] = useState<ModalStep>("form");
+    const [bookingData, setBookingData] = useState<BookingFormData>(initialBookingData);
+
+    const openModal = () => {
+        setStep("form");
+        setBookingData(initialBookingData);
+        setModalOpen(true);
+    };
+
+    const closeModal = () => {
+        setModalOpen(false);
+        // Reset after animation
+        setTimeout(() => {
+            setStep("form");
+            setBookingData(initialBookingData);
+        }, 200);
+    };
+
+    const updateBookingData = (patch: Partial<BookingFormData>) => {
+        setBookingData((prev) => ({ ...prev, ...patch }));
+    };
+
     return (
         <section className="container mx-auto px-6 py-16 space-y-8">
             {/* Provider Header */}
@@ -169,18 +240,12 @@ export default function ServiceDetailPage() {
                                     <StarRating rating={provider.rating} size={12} />
                                     <span className="font-medium text-foreground">{provider.rating}</span>
                                 </span>
-                                <span className="flex items-center gap-1">
-                                    <HugeiconsIcon icon={Clock01Icon} size={14} />
-                                    Response: {provider.responseTime}
-                                </span>
                             </div>
 
-                            {provider.verified && (
-                                <span className="inline-flex items-center gap-1 text-sm text-[#22C55E] font-medium">
-                                    <HugeiconsIcon icon={CheckmarkCircle02Icon} size={16} />
-                                    Verified Provider
-                                </span>
-                            )}
+                            <div className="flex gap-4 p-1">
+                                <Button size="sm">Message</Button>
+                                <Button size="sm">Request a call</Button>
+                            </div>
                         </div>
                     </div>
 
@@ -213,22 +278,21 @@ export default function ServiceDetailPage() {
                         <p className="text-3xl font-bold text-primary">{provider.price}</p>
                     </div>
 
-                    <div className="space-y-3 text-sm">
-                        <div className="flex items-center justify-between">
-                            <span className="text-muted-foreground">Zip Code</span>
-                            <span className="font-medium">{provider.zipCode}</span>
-                        </div>
-                        <div className="flex items-center justify-between">
-                            <span className="text-muted-foreground">Frequency</span>
-                            <span className="font-medium">{provider.frequency}</span>
-                        </div>
-                        <div className="flex items-center justify-between">
-                            <span className="text-muted-foreground">Service Type</span>
-                            <span className="font-medium">{provider.serviceType}</span>
-                        </div>
-                    </div>
+                    <form className="space-y-4 text-sm">
+                        <form.AppField name="zip">
+                            {(field) => <field.FormInput type="text" label="Zip Code" placeholder="Enter your zip code" />}
+                        </form.AppField>
+                        <form.AppField name="frequency">
+                            {(field) => <field.FormInput type="text" label="Frequency" placeholder="Select frequency" />}
+                        </form.AppField>
+                        <form.AppField name="type">
+                            {(field) => <field.FormInput type="text" label="Service Type" placeholder="Select service type" />}
+                        </form.AppField>
+                    </form>
 
-                    <Button className="w-full">Request Quote</Button>
+                    <Button className="w-full" onClick={openModal}>
+                        Request Quote
+                    </Button>
                 </div>
             </div>
 
@@ -387,6 +451,42 @@ export default function ServiceDetailPage() {
                     ))}
                 </div>
             </div>
+
+            {/* ─────────────── Booking Modal ─────────────── */}
+            {modalOpen && (
+                <div className="fixed inset-0 z-50 flex items-center justify-center">
+                    {/* Overlay */}
+                    <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={closeModal} />
+
+                    {/* Modal Panel */}
+                    <div
+                        className={cn(
+                            "relative bg-white rounded-2xl shadow-2xl w-full mx-4 animate-in fade-in zoom-in-95 duration-200",
+                            step === "confirmed" ? "max-w-md" : "max-w-xl",
+                        )}
+                    >
+                        {step === "form" && (
+                            <BookingRequest
+                                data={bookingData}
+                                onChange={updateBookingData}
+                                onNext={() => setStep("summary")}
+                                onClose={closeModal}
+                            />
+                        )}
+
+                        {step === "summary" && (
+                            <BookingSummary
+                                data={bookingData}
+                                onBack={() => setStep("form")}
+                                onSubmit={() => setStep("confirmed")}
+                                onClose={closeModal}
+                            />
+                        )}
+
+                        {step === "confirmed" && <RequestConfirm onClose={closeModal} />}
+                    </div>
+                </div>
+            )}
         </section>
     );
 }

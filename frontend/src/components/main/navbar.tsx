@@ -10,7 +10,7 @@ import {
     NavigationMenuTrigger,
 } from "@/components/ui/navigation-menu";
 import { cn } from "@/lib/utils";
-import { Login01Icon } from "@hugeicons/core-free-icons";
+import { Login01Icon, User02Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import Image from "next/image";
 import Link from "next/link";
@@ -65,9 +65,14 @@ export default function Navbar() {
                         </NavigationMenuItem>
                     </NavigationMenuList>
                 </NavigationMenu>
-                <Link href="/signin" className={cn(buttonVariants({ variant: "outline", size: "icon-sm" }), "rounded-full")}>
-                    <HugeiconsIcon icon={Login01Icon} />
-                </Link>
+                <div>
+                    <Link href="/dashboard" className={cn(buttonVariants({ variant: "outline", size: "icon-sm" }), "rounded-full")}>
+                        <HugeiconsIcon icon={User02Icon} />
+                    </Link>
+                    <Link href="/signin" className={cn(buttonVariants({ variant: "outline", size: "icon-sm" }), "rounded-full")}>
+                        <HugeiconsIcon icon={Login01Icon} />
+                    </Link>
+                </div>
             </div>
         </nav>
     );

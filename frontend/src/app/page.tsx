@@ -1,6 +1,9 @@
+import SectionHeading from "@/components/main/section-heading";
+import ServiceCard from "@/components/main/service-card";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { ButtonGroup } from "@/components/ui/button-group";
+import { Input } from "@/components/ui/input";
 import {
     BubbleChatIcon,
     CheckmarkCircle02Icon,
@@ -15,9 +18,6 @@ import {
 } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import Image from "next/image";
-import ServiceCard from "../components/main/service-card";
-import { ButtonGroup } from "../components/ui/button-group";
-import { Input } from "../components/ui/input";
 
 const services = [
     { title: "Cleaning", image: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=800&q=80" },
@@ -121,15 +121,6 @@ const faqs = [
         answer: "Yes, our customer support team is available to help with bookings, payments, and service issues.",
     },
 ];
-
-function SectionHeading({ className, eyebrow, title }: { className?: string; eyebrow?: string; title: string }) {
-    return (
-        <div className={cn("text-center space-y-2", className)}>
-            {eyebrow && <p className="text-sm font-semibold text-primary">{eyebrow}</p>}
-            <h2 className="text-3xl font-bold">{title}</h2>
-        </div>
-    );
-}
 
 export default function Home() {
     return (
