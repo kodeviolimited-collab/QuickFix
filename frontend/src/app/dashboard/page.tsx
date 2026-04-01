@@ -12,8 +12,7 @@ export default function Profile() {
         },
     });
     return (
-        <div className="space-y-4">
-            {/* Profile Header */}
+        <>
             <div className="flex items-center justify-between">
                 <div className="flex items-center gap-4">
                     <div className="relative size-16 rounded-full overflow-hidden">
@@ -29,10 +28,7 @@ export default function Profile() {
                     Edit Profile
                 </Button>
             </div>
-
-            <hr />
-
-            {/* Form */}
+            <hr className="-mx-4" />
             <form className="space-y-4">
                 <form.AppField name="name">
                     {(field) => <field.FormInput type="text" label="Name" placeholder="Enter your name" />}
@@ -49,6 +45,6 @@ export default function Profile() {
                     </form.AppForm>
                 </div>
             </form>
-        </div>
+        </>
     );
 }

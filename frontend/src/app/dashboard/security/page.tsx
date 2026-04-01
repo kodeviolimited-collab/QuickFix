@@ -10,15 +10,12 @@ export default function Security() {
         },
     });
     return (
-        <div className="space-y-4">
+        <>
             <div>
                 <h3 className="text-lg font-semibold">Security</h3>
                 <p className="text-muted-foreground">Update your password to keep your account secure.</p>
             </div>
-
-            <hr />
-
-            {/* Form */}
+            <hr className="-mx-4" />
             <form className="space-y-4">
                 <form.AppField name="currentPassword">
                     {(field) => <field.FormInput type="text" label="Current Password" placeholder="Enter your current password" />}
@@ -35,6 +32,6 @@ export default function Security() {
                     </form.AppForm>
                 </div>
             </form>
-        </div>
+        </>
     );
 }

@@ -38,7 +38,7 @@ function NavigationMenuItem({ className, ...props }: React.ComponentPropsWithRef
 }
 
 const navigationMenuTriggerStyle = cva(
-    "group/navigation-menu-trigger inline-flex w-max items-center justify-center px-3 py-2 text-lg text-foreground transition-all outline-none disabled:pointer-events-none disabled:opacity-50",
+    "group/navigation-menu-trigger inline-flex w-max items-center justify-center px-3 py-2 text-foreground transition-all outline-none disabled:pointer-events-none disabled:opacity-50",
 );
 
 function NavigationMenuTrigger({ className, children, ...props }: NavigationMenuPrimitive.Trigger.Props) {
@@ -108,7 +108,7 @@ function NavigationMenuLink({ className, ...props }: NavigationMenuPrimitive.Lin
         <NavigationMenuPrimitive.Link
             data-slot="navigation-menu-link"
             className={cn(
-                "flex items-center px-3 py-2 text-lg text-foreground transition-all outline-none disabled:pointer-events-none disabled:opacity-50",
+                "flex items-center px-3 py-2 text-foreground transition-all outline-none disabled:pointer-events-none disabled:opacity-50",
                 className,
             )}
             {...props}

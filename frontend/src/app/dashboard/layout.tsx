@@ -18,7 +18,7 @@ export default function DashboardLayout({
                 </aside>
 
                 {/* Content */}
-                <main className="border rounded-lg p-4">{children}</main>
+                <main className="border rounded-lg p-4 space-y-4">{children}</main>
             </div>
         </section>
     );

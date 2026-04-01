@@ -46,7 +46,7 @@ export default function Sidebar() {
                     </Link>
                 );
             })}
-            <button className={cn(buttonStyle, "bg-transparent hover:bg-destructive/10")}>
+            <button className={cn(buttonStyle, "bg-transparent hover:bg-destructive/10 hover:text-destructive")}>
                 <HugeiconsIcon icon={Logout03Icon} />
                 Sign Out
             </button>
