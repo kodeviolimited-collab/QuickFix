@@ -1,3 +1,5 @@
+import { ArrowLeft01Icon } from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
 import { Button } from "../ui/button";
 
 type BookingFormData = {
@@ -38,26 +40,14 @@ export default function BookingSummary({
 }) {
     return (
         <div className="flex flex-col h-full max-h-[90vh]">
-            {/* Header */}
-            <div className="flex items-center justify-between border-b px-6 py-4 shrink-0">
-                <div className="flex items-center gap-3">
-                    <button type="button" onClick={onBack} className="rounded-full p-1 hover:bg-gray-100 transition">
-                        <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                            <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
-                        </svg>
-                    </button>
-                    <h2 className="text-lg font-bold">Booking Summary</h2>
-                </div>
-                <button type="button" onClick={onClose} className="rounded-full p-1 hover:bg-gray-100 transition">
-                    <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-                    </svg>
-                </button>
+            <div className="flex items-center gap-3 border-b px-6 py-4">
+                <Button variant="outline" size="icon-xs" className="rounded-full" onClick={onBack}>
+                    <HugeiconsIcon icon={ArrowLeft01Icon} />
+                </Button>
+                <h2 className="text-xl font-bold">Booking Summary</h2>
             </div>
 
-            {/* Scrollable Content */}
             <div className="flex-1 overflow-y-auto px-6 py-5 space-y-6">
-                {/* Service Details */}
                 <div className="space-y-4">
                     <h3 className="font-semibold text-sm">Service Details</h3>
                     <div className="rounded-lg border p-4 space-y-4">
@@ -80,7 +70,6 @@ export default function BookingSummary({
                     </div>
                 </div>
 
-                {/* Message */}
                 {data.message && (
                     <div className="space-y-2">
                         <h3 className="font-semibold text-sm">Message</h3>
@@ -90,7 +79,6 @@ export default function BookingSummary({
                     </div>
                 )}
 
-                {/* Payment Summary */}
                 <div className="space-y-3">
                     <h3 className="font-semibold text-sm">Payment Summary</h3>
                     <div className="rounded-lg border p-4 space-y-3">
@@ -110,7 +98,6 @@ export default function BookingSummary({
                 </div>
             </div>
 
-            {/* Footer */}
             <div className="border-t px-6 py-4 shrink-0">
                 <Button className="w-full" onClick={onSubmit}>
                     Send Request

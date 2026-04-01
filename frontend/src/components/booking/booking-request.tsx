@@ -1,246 +1,174 @@
 "use client";
 
+import { useAppForm } from "@/components/form/form-context";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { Switch } from "@/components/ui/switch";
+import { Cancel01Icon } from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
 
-const serviceSelectOptions = ["Home Services", "Office Services", "Commercial Services"];
-const bedroomOptions = ["1 bedroom", "2 bedroom", "3 bedroom", "4 bedroom", "5 bedroom", "6 bedroom"];
-const bathroomOptions = ["1 bathroom", "2 bathroom", "3 bathroom", "4 bathroom", "5 bathroom", "6 bathroom"];
+const bedroomOptions = [
+    { value: "1-bedroom", label: "1 bedroom" },
+    { value: "2-bedroom", label: "2 bedroom" },
+    { value: "3-bedroom", label: "3 bedroom" },
+    { value: "4-bedroom", label: "4 bedroom" },
+    { value: "5-bedroom", label: "5 bedroom" },
+    { value: "6-bedroom", label: "6 bedroom" },
+];
+
+const bathroomOptions = [
+    { value: "1-bathroom", label: "1 bathroom" },
+    { value: "2-bathroom", label: "2 bathroom" },
+    { value: "3-bathroom", label: "3 bathroom" },
+    { value: "4-bathroom", label: "4 bathroom" },
+    { value: "5-bathroom", label: "5 bathroom" },
+    { value: "6-bathroom", label: "6 bathroom" },
+];
+
 const cleaningTypeOptions = [
-    "Standard Cleaning",
-    "Deep Cleaning",
-    "Move Out Cleaning",
-    "Post-construction cleaning",
-    "Abandon rental cleaning",
+    { value: "standard", label: "Standard Cleaning" },
+    { value: "deep", label: "Deep Cleaning" },
+    { value: "moveout", label: "Move Out Cleaning" },
+    { value: "post-construction", label: "Post-construction cleaning" },
+    { value: "abandon-rental", label: "Abandon rental cleaning" },
 ];
+
 const extrasOptions = [
-    "Window Cleaning (Interior)",
-    "Fridge Cleaning",
-    "Oven Cleaning",
-    "Baseboard Cleaning",
-    "Laundry",
-    "Interior cabinet cleaning",
-    "Basement Cleaning",
+    { value: "window-cleaning", label: "Window Cleaning (Interior)" },
+    { value: "fridge-cleaning", label: "Fridge Cleaning" },
+    { value: "oven-cleaning", label: "Oven Cleaning" },
+    { value: "baseboard-cleaning", label: "Baseboard Cleaning" },
+    { value: "laundry", label: "Laundry" },
+    { value: "cabinet-cleaning", label: "Interior cabinet cleaning" },
+    { value: "basement-cleaning", label: "Basement Cleaning" },
 ];
-const petOptions = ["No pets in home", "Pets in home"];
-const frequencyBookingOptions = ["Just once", "Every week", "Every 2 weeks", "Once a month"];
-const startTimeOptions = ["I haven't decided yet", "Within 48 hours", "Within a week", "Further out", "Specific dates"];
 
-type BookingFormData = {
-    service: string;
-    bedrooms: string;
-    bathrooms: string;
-    cleaningType: string;
-    extras: string[];
-    pets: string;
-    frequency: string;
-    startTime: string;
-    flexibleSchedule: boolean;
-    date: string;
-    time: string;
-    address: string;
-    message: string;
-};
+const petOptions = [
+    { value: "no-pets", label: "No pets in home" },
+    { value: "pets", label: "Pets in home" },
+];
 
-function ChipSelector({
-    options,
-    selected,
-    onSelect,
-    multiple = false,
-}: {
-    options: string[];
-    selected: string | string[];
-    onSelect: (value: string) => void;
-    multiple?: boolean;
-}) {
-    return (
-        <div className="flex flex-wrap gap-2">
-            {options.map((option) => {
-                const isSelected = multiple ? (selected as string[]).includes(option) : selected === option;
-                return (
-                    <button
-                        key={option}
-                        type="button"
-                        onClick={() => onSelect(option)}
-                        className={cn(
-                            "rounded-full border px-3.5 py-1.5 text-xs font-medium transition-all",
-                            isSelected
-                                ? "bg-primary text-white border-primary"
-                                : "bg-white text-foreground border-gray-200 hover:border-primary/50",
-                        )}
-                    >
-                        {option}
-                    </button>
-                );
-            })}
-        </div>
-    );
-}
+const frequencyOptions = [
+    { value: "once", label: "Just once" },
+    { value: "weekly", label: "Every week" },
+    { value: "biweekly", label: "Every 2 weeks" },
+    { value: "monthly", label: "Once a month" },
+];
 
-export default function BookingRequest({
-    data,
-    onChange,
-    onNext,
-    onClose,
-}: {
-    data: BookingFormData;
-    onChange: (patch: Partial<BookingFormData>) => void;
-    onNext: () => void;
-    onClose: () => void;
-}) {
-    const toggleExtra = (value: string) => {
-        onChange({
-            extras: data.extras.includes(value) ? data.extras.filter((e) => e !== value) : [...data.extras, value],
-        });
-    };
+const startTimeOptions = [
+    { value: "undecided", label: "I haven't decided yet" },
+    { value: "48-hours", label: "Within 48 hours" },
+    { value: "week", label: "Within a week" },
+    { value: "further", label: "Further out" },
+    { value: "specific", label: "Specific dates" },
+];
+
+export default function BookingRequest({ onNext, onClose }: { onNext: () => void; onClose: () => void }) {
+    const form = useAppForm({
+        defaultValues: {
+            service: "",
+            bedrooms: "",
+            bathrooms: "",
+            cleaningType: "",
+            extras: [] as string[],
+            pets: "",
+            frequency: "",
+            startTime: "",
+            flexibleSchedule: false,
+            date: "",
+            time: "",
+            address: "",
+            message: "",
+        },
+        onSubmit: ({ value }) => {
+            console.log("Form submitted:", value);
+            onNext();
+        },
+    });
 
     return (
         <div className="flex flex-col h-full max-h-[90vh]">
-            {/* Header */}
-            <div className="flex items-center justify-between border-b px-6 py-4 shrink-0">
-                <h2 className="text-lg font-bold">Booking Request</h2>
-                <button type="button" onClick={onClose} className="rounded-full p-1 hover:bg-gray-100 transition">
-                    <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-                    </svg>
-                </button>
-            </div>
-
-            {/* Scrollable Content */}
-            <div className="flex-1 overflow-y-auto px-6 py-5 space-y-6">
-                {/* Add Services */}
-                <div className="space-y-2">
-                    <label className="text-sm font-semibold">Add Services</label>
-                    <select
-                        value={data.service}
-                        onChange={(e) => onChange({ service: e.target.value })}
-                        className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
-                    >
-                        <option value="">Select Services</option>
-                        {serviceSelectOptions.map((opt) => (
-                            <option key={opt} value={opt}>
-                                {opt}
-                            </option>
-                        ))}
-                    </select>
-                </div>
-
-                {/* Bedrooms */}
-                <div className="space-y-2">
-                    <label className="text-sm font-semibold">How many bedrooms?</label>
-                    <ChipSelector options={bedroomOptions} selected={data.bedrooms} onSelect={(v) => onChange({ bedrooms: v })} />
-                </div>
-
-                {/* Bathrooms */}
-                <div className="space-y-2">
-                    <label className="text-sm font-semibold">How many bathrooms?</label>
-                    <ChipSelector options={bathroomOptions} selected={data.bathrooms} onSelect={(v) => onChange({ bathrooms: v })} />
-                </div>
-
-                {/* Cleaning Type */}
-                <div className="space-y-2">
-                    <label className="text-sm font-semibold">What kind of cleaning do you need?</label>
-                    <ChipSelector
-                        options={cleaningTypeOptions}
-                        selected={data.cleaningType}
-                        onSelect={(v) => onChange({ cleaningType: v })}
-                    />
-                </div>
-
-                {/* Extras */}
-                <div className="space-y-2">
-                    <label className="text-sm font-semibold">
-                        Is there anything else you need? <span className="font-normal text-muted-foreground">(Optional)</span>
-                    </label>
-                    <ChipSelector options={extrasOptions} selected={data.extras} onSelect={toggleExtra} multiple />
-                </div>
-
-                {/* Pets */}
-                <div className="space-y-2">
-                    <label className="text-sm font-semibold">Any pets in the house?</label>
-                    <ChipSelector options={petOptions} selected={data.pets} onSelect={(v) => onChange({ pets: v })} />
-                </div>
-
-                {/* Frequency */}
-                <div className="space-y-2">
-                    <label className="text-sm font-semibold">How often do you want the house cleaned?</label>
-                    <ChipSelector
-                        options={frequencyBookingOptions}
-                        selected={data.frequency}
-                        onSelect={(v) => onChange({ frequency: v })}
-                    />
-                </div>
-
-                {/* Start Time */}
-                <div className="space-y-2">
-                    <label className="text-sm font-semibold">When do you need this job to start?</label>
-                    <ChipSelector options={startTimeOptions} selected={data.startTime} onSelect={(v) => onChange({ startTime: v })} />
-                </div>
-
-                {/* Flexible Schedule Toggle */}
-                <div className="flex items-center justify-between gap-3">
-                    <p className="text-sm text-muted-foreground">
-                        I can work with the pro&apos;s schedule if they aren&apos;t available in the time I chose
-                    </p>
-                    <button
-                        type="button"
-                        onClick={() => onChange({ flexibleSchedule: !data.flexibleSchedule })}
-                        className={cn(
-                            "relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors",
-                            data.flexibleSchedule ? "bg-primary" : "bg-gray-300",
-                        )}
-                    >
-                        <span
-                            className={cn(
-                                "inline-block h-4 w-4 transform rounded-full bg-white shadow transition-transform",
-                                data.flexibleSchedule ? "translate-x-6" : "translate-x-1",
-                            )}
-                        />
-                    </button>
-                </div>
-
-                {/* Date & Time */}
-                <div className="grid grid-cols-2 gap-4">
-                    <div>
-                        <p className="text-sm font-semibold">Date : {data.date}</p>
-                    </div>
-                    <div>
-                        <p className="text-sm font-semibold">Time : {data.time}</p>
-                    </div>
-                </div>
-
-                {/* Address */}
-                <div className="space-y-2">
-                    <label className="text-sm font-semibold">Address</label>
-                    <input
-                        type="text"
-                        value={data.address}
-                        onChange={(e) => onChange({ address: e.target.value })}
-                        placeholder="Enter your address"
-                        className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2.5 text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
-                    />
-                </div>
-
-                {/* Message */}
-                <div className="space-y-2">
-                    <label className="text-sm font-semibold">
-                        Add a message <span className="font-normal text-muted-foreground">(optional)</span>
-                    </label>
-                    <textarea
-                        value={data.message}
-                        onChange={(e) => onChange({ message: e.target.value })}
-                        placeholder="Share any extra info or ask question"
-                        rows={4}
-                        className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2.5 text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary resize-none"
-                    />
-                </div>
-            </div>
-
-            {/* Footer */}
-            <div className="border-t px-6 py-4 shrink-0">
-                <Button className="w-full" onClick={onNext}>
-                    Booking Request
+            <div className="flex items-center justify-between border-b px-6 py-4">
+                <h2 className="text-xl font-bold">Booking Request</h2>
+                <Button variant="outline" size="icon-xs" className="rounded-full" onClick={onClose}>
+                    <HugeiconsIcon icon={Cancel01Icon} />
                 </Button>
+            </div>
+
+            <div className="flex-1 overflow-y-auto px-6 py-4">
+                <form
+                    className="grid gap-4"
+                    onSubmit={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        form.handleSubmit();
+                    }}
+                >
+                    <form.AppField name="service">
+                        {(field) => <field.FormInput type="text" label="Add Services" placeholder="Select services" />}
+                    </form.AppField>
+
+                    <form.AppField name="bedrooms">
+                        {(field) => <field.FormRadio label="How many bedrooms?" options={bedroomOptions} />}
+                    </form.AppField>
+
+                    <form.AppField name="bathrooms">
+                        {(field) => <field.FormRadio label="How many bathrooms?" options={bathroomOptions} />}
+                    </form.AppField>
+
+                    <form.AppField name="cleaningType">
+                        {(field) => <field.FormRadio label="What kind of cleaning do you need?" options={cleaningTypeOptions} />}
+                    </form.AppField>
+
+                    <form.AppField name="extras">
+                        {(field) => <field.FormRadio label="Is there anything else you need? (Optional)" options={extrasOptions} />}
+                    </form.AppField>
+
+                    <form.AppField name="pets">
+                        {(field) => <field.FormRadio label="Any pets in the house?" options={petOptions} />}
+                    </form.AppField>
+
+                    <form.AppField name="frequency">
+                        {(field) => <field.FormRadio label="How often do you want the house cleaned?" options={frequencyOptions} />}
+                    </form.AppField>
+
+                    <form.AppField name="startTime">
+                        {(field) => <field.FormRadio label="When do you need this job to start?" options={startTimeOptions} />}
+                    </form.AppField>
+
+                    <form.AppField name="flexibleSchedule">
+                        {(field) => (
+                            <div className="flex items-center justify-between">
+                                <label htmlFor={field.name} className="text-muted-foreground">
+                                    I can work with the pro&apos;s schedule if they aren&apos;t available in the time I chose
+                                </label>
+                                <Switch
+                                    id={field.name}
+                                    checked={field.state.value}
+                                    onCheckedChange={(value) => field.handleChange(value)}
+                                />
+                            </div>
+                        )}
+                    </form.AppField>
+
+                    <div className="grid grid-cols-2 gap-4">
+                        <form.AppField name="date">{(field) => <field.FormInput label="Date" type="date" />}</form.AppField>
+                        <form.AppField name="time">{(field) => <field.FormInput label="Time" type="time" />}</form.AppField>
+                    </div>
+
+                    <form.AppField name="address">
+                        {(field) => <field.FormInput label="Address" placeholder="Enter your address" />}
+                    </form.AppField>
+
+                    <form.AppField name="message">
+                        {(field) => (
+                            <field.FormTextarea label="Add a message (optional)" placeholder="Share any extra info or ask question" />
+                        )}
+                    </form.AppField>
+
+                    <form.AppForm>
+                        <form.FormSubmit label="Booking Request" />
+                    </form.AppForm>
+                </form>
             </div>
         </div>
     );

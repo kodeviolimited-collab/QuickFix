@@ -254,7 +254,7 @@ export default function ServiceDetailPage() {
                             <button
                                 key={tab}
                                 className={cn(
-                                    "pb-3 text-sm font-medium whitespace-nowrap border-b-2 transition",
+                                    "pb-3 font-medium whitespace-nowrap border-b-2 transition",
                                     i === 0
                                         ? "border-primary text-primary"
                                         : "border-transparent text-muted-foreground hover:text-foreground",
@@ -318,7 +318,9 @@ export default function ServiceDetailPage() {
                     {businessHours.map((schedule) => (
                         <div key={schedule.day} className="rounded-lg border bg-white p-4 text-center">
                             <p className="text-sm text-muted-foreground">{schedule.day}</p>
-                            <p className={cn("mt-1 font-semibold", schedule.hours === "Closed" ? "text-red-500" : "")}>{schedule.hours}</p>
+                            <p className={cn("text-lg font-semibold mt-1", schedule.hours === "Closed" ? "text-destructive" : "")}>
+                                {schedule.hours}
+                            </p>
                         </div>
                     ))}
                 </div>
@@ -330,10 +332,8 @@ export default function ServiceDetailPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {services.map((service) => (
                         <div key={service.title} className="rounded-lg border p-4 hover:shadow-md transition">
-                            <div>
-                                <h3 className="font-semibold">{service.title}</h3>
-                                <p className="mt-1 text-sm text-muted-foreground">{service.description}</p>
-                            </div>
+                            <h3 className="text-lg font-semibold">{service.title}</h3>
+                            <p className="mt-1 text-muted-foreground">{service.description}</p>
                         </div>
                     ))}
                 </div>
@@ -343,22 +343,22 @@ export default function ServiceDetailPage() {
             <div className="space-y-4">
                 <div className="flex items-center justify-between">
                     <h2 className="text-xl font-bold">Date</h2>
-                    <button className="text-sm text-primary font-medium flex items-center gap-1">
+                    <button className="text-primary font-medium flex items-center gap-1">
                         <HugeiconsIcon icon={Calendar01Icon} size={16} />
-                        view by
+                        View by
                     </button>
                 </div>
-                <div className="flex gap-3 overflow-x-auto">
+                <div className="flex gap-4 overflow-x-auto">
                     {availableDates.map((d, i) => (
                         <button
                             key={i}
                             className={cn(
-                                "flex flex-col items-center justify-center rounded-lg border px-4 py-3 min-w-16 transition",
-                                d.active ? "bg-primary text-white border-primary" : "bg-white hover:border-primary",
+                                "flex flex-col items-center justify-center rounded-lg  px-6 py-3 min-w-16 transition",
+                                d.active ? "bg-primary text-primary-foreground border-primary" : "border hover:border-primary",
                             )}
                         >
-                            <span className="text-xs font-medium">{d.day}</span>
-                            <span className="text-lg font-bold mt-0.5">{d.date}</span>
+                            <span className="text-sm font-medium">{d.day}</span>
+                            <span className="text-xl font-bold mt-0.5">{d.date}</span>
                         </button>
                     ))}
                 </div>
@@ -367,17 +367,11 @@ export default function ServiceDetailPage() {
             {/* Time */}
             <div className="space-y-4">
                 <h2 className="text-xl font-bold">Time</h2>
-                <div className="flex gap-3 flex-wrap">
+                <div className="flex gap-4 flex-wrap">
                     {timeSlots.map((time, i) => (
-                        <button
-                            key={i}
-                            className={cn(
-                                "rounded-full border px-6 py-2.5 text-sm font-medium transition",
-                                i === 0 ? "bg-primary text-white border-primary" : "bg-white hover:border-primary",
-                            )}
-                        >
+                        <Button key={i} className="rounded-full px-6" variant={i === 0 ? "default" : "outline"}>
                             {time}
-                        </button>
+                        </Button>
                     ))}
                 </div>
             </div>
@@ -386,7 +380,7 @@ export default function ServiceDetailPage() {
             <div className="space-y-4">
                 <div className="flex items-center justify-between">
                     <h2 className="text-xl font-bold">Projects</h2>
-                    <button className="text-sm text-primary font-medium">View Portfolio</button>
+                    <button className="text-primary font-medium">View Portfolio</button>
                 </div>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                     {projectImages.map((img, i) => (
@@ -408,16 +402,16 @@ export default function ServiceDetailPage() {
                     <h2 className="text-xl font-bold">Client Reviews</h2>
                     <div className="flex items-center gap-2">
                         <StarRating rating={provider.rating} />
-                        <span className="text-sm font-medium">{provider.rating} Average Rating</span>
+                        <span className="font-medium">{provider.rating} Average Rating</span>
                     </div>
                 </div>
 
                 <div className="space-y-4">
                     {reviews.map((review, i) => (
-                        <div key={i} className="rounded-lg border bg-white p-4">
+                        <div key={i} className="rounded-lg border p-4">
                             <div className="flex items-start justify-between">
                                 <div className="flex items-center gap-3">
-                                    <div className="relative size-10 overflow-hidden rounded-full bg-gray-200">
+                                    <div className="relative size-10 overflow-hidden rounded-full bg-muted">
                                         <Image src={review.avatar} alt={review.name} fill className="object-cover" />
                                     </div>
                                     <div>
@@ -427,7 +421,7 @@ export default function ServiceDetailPage() {
                                 </div>
                                 <StarRating rating={review.rating} />
                             </div>
-                            <p className="mt-3 text-sm text-muted-foreground">{review.review}</p>
+                            <p className="mt-3 text-muted-foreground">{review.review}</p>
                         </div>
                     ))}
                 </div>
@@ -444,10 +438,10 @@ export default function ServiceDetailPage() {
                 <h2 className="text-xl font-bold">Verified Excellence</h2>
                 <div className="flex flex-wrap gap-4">
                     {credentials.map((cred) => (
-                        <div key={cred.title} className="flex items-center gap-2 rounded-full border px-4 py-2">
-                            <HugeiconsIcon icon={cred.icon} size={18} className="text-[#22C55E]" />
-                            <span className="text-sm font-medium">{cred.title}</span>
-                        </div>
+                        <Button key={cred.title} variant="outline" className="rounded-full">
+                            <HugeiconsIcon icon={cred.icon} className="text-[#22C55E]" />
+                            {cred.title}
+                        </Button>
                     ))}
                 </div>
             </div>

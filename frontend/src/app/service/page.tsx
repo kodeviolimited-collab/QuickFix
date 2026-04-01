@@ -220,7 +220,7 @@ function ListCard({ cleaner }: { cleaner: (typeof listedCleaners)[0] }) {
                         </span>
                     </div>
 
-                    <p className="text-sm text-muted-foreground line-clamp-2">{cleaner.description}</p>
+                    <p className="text-muted-foreground line-clamp-2">{cleaner.description}</p>
 
                     <div className="flex items-center gap-3 pt-1">
                         <Link href="/booking">
